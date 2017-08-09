@@ -90,7 +90,7 @@ The latency is not changed as we can see in *./log/php2b.log*:
 
 A bunch of distros (such as Fedora, Red Hat and CentOS) include a *php-embedded* package.
 Install it, along with *php-devel* and you should be able to build ULib with PHP interpreter embedded
-(*Ubuntu 15.04*: **apt-get install libphp5-embed php5-dev**).
+(*Ubuntu 16.10*: **apt-get install libphp-embed php-dev**).
 
 Reinstall ULib and run **./php.sh** with argument 3: (we have as output something like that)
 ~~~~
