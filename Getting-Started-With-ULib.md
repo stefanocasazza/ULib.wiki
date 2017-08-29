@@ -1,6 +1,6 @@
 # Getting Started With UServer/ULib
 To help others curious to see if UServer/ULib is a good fit for their needs I have recorded my own experiences. 
-Firstly a huge thankyou to Stefano Casazza not only for making ULib but for all his patience in answering all my questions. 
+Firstly a huge thankyou to Stefano Casazza not only for making ULib but for his patience in answering all my questions. 
 
 ## What is UServer
 UServer is a extensible plugin based web server that is build on top of ULib. 
@@ -11,7 +11,7 @@ ULib is installed as a set of shared object libraries and header files (like Boo
 git clone https://github.com/stefanocasazza/ULib.git
 
 ## configure your build
-If you haven't had much experience playing with autotools read the config help or:
+If you haven't had much experience playing with make read the config help or:
 
 ./configure -h 
 
@@ -33,25 +33,27 @@ The file is well annotated at a bare minimum setup the following values:
     LOG_FILE userver.log
     PLUGIN "http" 
     PLUGIN_DIR /usr/local/libexec
+
+    # Database (ORM) settings
     ORM_DRIVER "sqlite"
     ORM_DRIVER_DIR /usr/local/libexec
-
-This environment variables are for ORM management:
-    
-    ORM_DRIVER "sqlite"
-    ORM_OPTION "host=localhost user=user password=pass character-set=utf8 dbname=/path_to_db/dbname.db"
   
-## debug environment
-userver_tcp expects some environment variables for debug mode to save typing it is easiest to put these into a bash script like this:
+## Environment Variables
+userver_tcp expects some environment variables for debugging and database (ORM) functions to save typing it is easiest to put these into a bash script like this:
 
     #!/bin/sh
-    UTRACE="0 20M 0"
-    UTRACE_SIGNAL="0 20M 0"
-    #UOBJDUMP="0 10M 100"
-    #USIMERR="error.sim"
-    export UTRACE UOBJDUMP USIMERR UTRACE_SIGNAL
 
-    userver_tcp
+    # Database 
+    export ORM_DRIVER="sqlite"
+    export ORM_OPTION="host=localhost user=benchmarkdbuser password=benchmarkdbpass character-set=utf8 dbname=../db/fortune"
+
+    # Debug 
+    export UTRACE="0 20M 0"
+    export UTRACE_SIGNAL="0 20M 0"
+    export UOBJDUMP="0 10M 100"
+    export USIMERR="error.sim"
+
+    userver_tcp -c /usr/local/etc/userver.cfg
 
 ## Running your server (static pages)
 Once you have configured your userver.cfg and placed the relevant html documents in your docroot just execute the bash script above.
