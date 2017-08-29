@@ -6,17 +6,28 @@ The document consists of overloaded html comment tags that are compiled into a s
 ## Tags 
 Have a look at the examples in the ulib source directory ULib/src/ulib/net/server/plugin/usp for usage but in very simple terms.
 
-### c++ header file .h
-    <!--#declaration
-    -->
+### HTML
+    Anything that is not enclosed in <!-- ... --> tags is assumed to be HTML
+    but html blocks can have placeholders/arguments etc
 
-### c++ code file .cpp
-    <!--#code
-    UString name = U_STRING_FROM_CONSTANT("World");
-    -->
-
-### html template
     <h1>Hello <!--#xmlputs name --></h1>
+
+### List
+    * <!--# --> (comment)
+    * <!--#declaration -->
+    * <!--#session -->
+    * <!--#storage -->
+    * <!--#args -->
+    * <!--#header -->
+    * <!--#vcode -->
+    * <!--#pcode -->
+    * <!--#lcode -->
+    * <!--#number -->
+    * <!--#cout -->
+    * <!--#puts -->
+    * <!--#xmlputs -->
+    * <!--#print -->
+    * <!--#printfor -->
 
 ## Compiling
 Once you have written your .usp file it needs to be compiled.
