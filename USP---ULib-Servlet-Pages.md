@@ -1,10 +1,8 @@
 ## USP ULib Servlet Page (dynamic pages)
-userver offers a wide variety of ways to generate dynamic content we will be looking at USP method.
-
 A USP page is a multi-format document that permits c++ code to be embedded into html.   
 This document is then compiled into a shared object library that will be executed by userver.
 
-The document consists of overloaded html comment tags that the USP compiler will extract.
+The document consists of overloaded html comment tags that the USP_compiler can interpret.
 
 ## Tags 
 Have a look at the examples in the ulib source directory ULib/src/ulib/net/server/plugin/usp for usage but in very simple terms.
@@ -23,17 +21,29 @@ Have a look at the examples in the ulib source directory ULib/src/ulib/net/serve
 
 ## Compiling
 Once you have written your .usp file it needs to be compiled.
+
+### Manully compile
 I found it easiest to navigate to the folder where the file.usp was saved and execute the compilation in the shell for 
 
 example:
 
     cd /srv/http/servlet
-    /usr/local/bin/usp_compile.sh test
+    usp_compile.sh test
 
 Please note that usp_compile.sh wants the usp file without the extension.
 The shell script will call the relevant programs to generate c++ code from the usp file and finally call gcc and libtool to create a shared library. Any compilation errors will be output to console and no .so file will be generated. 
 
-It would be trivial to execute usp_compile as a custom command from most IDEs.
+### Automatic
+UServer will also try to compile any .usp files it finds in the docroot that do not have their assosciated libaries.
+Simply paste your usp files in the docroot as you would html and restart userver. On linux UServer can be also be built with inotify support so that the server need not be restarted. 
+
+### IDE intergration 
+For virtualy all IDEs it is trivial to integrate a custom compile step such that usp_compile is called on relevant .usp files, recent versions of usp_compile even support local include directories and external build directories.
+
+example:
+    usp_compile.sh -i /home/user/project/include -o /home/user/project/build dynamic_page
+
+[USP-Docroot](https://github.com/ArchNemSyS/USP_Docroot) provides an example project folder with a makefile that will compile and clean an out of source docroot from a folder of source files. 
 
 ## Test
 Now point your browser to localhost/name_of_usp and userver will execute the USP file.
