@@ -58,7 +58,9 @@ Once you have configured your userver.cfg and placed the relevant html documents
 
 Point your browser to localhost/filename you should now have a working server.
 
-[ULib Servlet Pages](https://github.com/stefanocasazza/ULib/wiki/USP---ULib-Servlet-Pages)
+## Dynamic Pages
+userver offers a wide variety of ways to generate dynamic content:
+* [ULib Servlet Pages](https://github.com/stefanocasazza/ULib/wiki/USP---ULib-Servlet-Pages)
 
 ## SECURITY
 As with all web servers do not run them as the root user. 
