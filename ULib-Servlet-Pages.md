@@ -1,8 +1,7 @@
-## USP ULib Servlet Page (dynamic pages)
-A USP page is a multi-format document that permits c++ code to be embedded into html.   
-This document is then compiled into a shared object library that will be executed by userver.
+## ULib Servlet Page (dynamic pages)
+A USP page is a multi-format document that permits server executable c++ code to be embedded into html files.   
 
-The document consists of overloaded html comment tags that the USP_compiler can interpret.
+The document consists of overloaded html comment tags that are compiled into a shared object library that will be called by userver when the relevant usp alias is requested. 
 
 ## Tags 
 Have a look at the examples in the ulib source directory ULib/src/ulib/net/server/plugin/usp for usage but in very simple terms.
