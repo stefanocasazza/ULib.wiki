@@ -41,6 +41,7 @@ Simply paste your usp files in the docroot as you would html and restart userver
 For virtually all IDEs it is trivial to integrate a custom compile step such that usp_compile is called on relevant .usp files, recent versions of usp_compile even support local include directories and external build directories.
 
 example:
+
     usp_compile.sh -i /home/user/project/include -o /home/user/project/build dynamic_page
 
 [USP-Docroot](https://github.com/ArchNemSyS/USP_Docroot) provides an example project folder with a makefile that will compile and clean an out of source docroot from a folder of source files. 
