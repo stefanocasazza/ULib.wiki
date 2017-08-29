@@ -59,8 +59,12 @@ Once you have configured your userver.cfg and placed the relevant html documents
 Point your browser to localhost/filename you should now have a working server.
 
 ## Dynamic Pages
-userver offers a wide variety of ways to generate dynamic content:
+userver offers a wide variety of ways to generate dynamic content depending on your needs:
+* [Server Side Includes]( http://en.wikipedia.org/wiki/Server_Side_Include)
 * [ULib Servlet Pages](https://github.com/stefanocasazza/ULib/wiki/USP---ULib-Servlet-Pages)
+* General [CGI](http://it.wikipedia.org/wiki/Common_Gateway_Interface) (has shell support)
+* Support for running Ruby on Rails applications natively (experimental).
+* Support for [running PHP applications](https://github.com/stefanocasazza/ULib/wiki/Running-PHP-scripts-in-ULib) (experimental).
 
 ## SECURITY
 As with all web servers do not run them as the root user. 
