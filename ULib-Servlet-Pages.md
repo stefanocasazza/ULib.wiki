@@ -40,7 +40,6 @@ example:
     cd /srv/http/servlet
     usp_compile.sh test
 
-Please note that usp_compile.sh wants the usp file without the extension.
 The shell script will call the relevant programs to generate c++ code from the usp file and finally call gcc and libtool to create a shared library. Any compilation errors will be output to console and no .so file will be generated. 
 
 ### Automatic
