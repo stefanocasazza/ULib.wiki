@@ -13,60 +13,69 @@ Have a look at the examples in the ulib source directory ULib/src/ulib/net/serve
     <h1>Hello <!--#xmlputs name --></h1>
 
 ### header
-    <!--#header -->
-    Set the response html header variables
+    <!--#header
+    Content-Type: application/json
+    -->
+Set the response html header variables
 
 ### Comments 
-    <!--# --> (comment)
+    <!--# (comment) --> 
 
 ### declaration
-    <!--#declaration -->  
-    declare #includes, classes, functions etc
-    Additionally allows the implementation of server side hooks for the following: 
-            "static void usp_init_"   // usp_init 
-            "static void usp_end_"    // usp_end
-            "static void usp_sighup_" // usp_sighup
-            "static void usp_fork_"   // usp_fork
+    <!--#declaration 
+    #include "some_header.h"
+    -->  
+declare #includes, classes, functions etc
+Additionally allows the implementation of server side hooks for the following: 
+* "static void usp_init_"   // usp_init 
+* "static void usp_end_"    // usp_end
+* "static void usp_sighup_" // usp_sighup
+* "static void usp_fork_"   // usp_fork
 
-    [Example usp](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/businesses.usp)
+[Example usp](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/businesses.usp)
               
 ### session 
-    <!--#session -->
-    Allows the declaration of session persistent variables  
-    [Strings Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/strings.usp)
-    [Cookie Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/cookie.usp)
-    [Session Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/session.usp)     
+    <!--#session
+    UVector<UString> strings;
+    -->
+
+Allows the declaration of session persistent variables  
+[Strings Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/strings.usp)
+[Cookie Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/cookie.usp)
+[Session Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/session.usp)     
     
 ### storage
     <!--#storage -->  
-    Interact with client local storage 
-    refer to:
-         UHTTP::getDataStorage()
-         UHTTP::putDataStorage()
-         USP_STORAGE_VAR_GET(%u,%.*s)
-         USP_STORAGE_VAR_PUT(%u,%.*s)
+Interact with client local storage 
+refer to:
+* UHTTP::getDataStorage()
+* UHTTP::putDataStorage()
+* USP_STORAGE_VAR_GET(%u,%.*s)
+* USP_STORAGE_VAR_PUT(%u,%.*s)
 
 ### args
     <!--#args -->
-    declare placeholder arguments 
+declare placeholder arguments 
    
-    helpful functions:
-        UHTTP::isGETorPOST()
-        UHTTP::processForm()
+helpful functions:
+* UHTTP::isGETorPOST()
+* UHTTP::processForm()
     [form example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/hello.usp)
 
 ### code 
-    <!--#code" --> 
-    Generic c++ codeblock instruction flow begins once the service is booted by an incoming request    
-    * <!--#vcode --> // validation code must be unique and before all other <--#?code--> tags 
-    * <!--#pcode --> // paralleling code (background long running task)
-    * <!--#lcode --> // load balancer aware codeblock
+    <!--#code --> 
+    <!--#vcode --> // validation code must be unique and before all other <--#?code--> tags 
+    <!--#pcode --> // paralleling code (background long running task)
+    <!--#lcode --> // load balancer aware codeblock
 
-    The incoming request is available as a string in the UClientImage_Base::bodyvariable 
-    accessible in a code section, plus used by a couple macros in the /include/ulib/net/server/usp_macro.h 
+Generic c++ codeblock instruction flow begins once the service is booted by an incoming request    
 
-    The output response string is constructed in the UClientImage_Base::wbuffer
-    to which a number of macros utilise.  
+
+The incoming request is available as a string in the UClientImage_Base::bodyvariable 
+accessible in a code section, as well as used by a couple macros in the /include/ulib/net/server/usp_macro.h 
+
+The output response string is constructed in the UClientImage_Base::wbuffer
+to which a number of macros utilise.  
 
     * <!--#number --> 
     * <!--#cout -->
@@ -79,7 +88,7 @@ Have a look at the examples in the ulib source directory ULib/src/ulib/net/serve
 Once you have written your .usp file it needs to be compiled.
 
 ### Manually compile
-I found it easiest to navigate to the folder where the file.usp was saved and execute the compilation in the shell for 
+Navigate to the folder where the file.usp was saved and execute the compilation in a shell for 
 
 example:
 
