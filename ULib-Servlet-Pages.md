@@ -7,10 +7,10 @@ The document consists of overloaded html comment tags that are compiled into a s
 Have a look at the examples in the ulib source directory ULib/src/ulib/net/server/plugin/usp for usage but in very simple terms. (documentation Work In Progress)
 
 ### HTML
-    Anything that is not enclosed in <!-- ... --> tags is assumed to be HTML
-    but html blocks can have placeholders/arguments etc
+    Anything that is not enclosed in <!-- ... --> tags is understood to be HTML
 
-    <h1>Hello <!--#xmlputs name --></h1>
+#### Comments 
+    <!--# (comment) --> 
 
 ### header
     <!--#header
@@ -18,19 +18,42 @@ Have a look at the examples in the ulib source directory ULib/src/ulib/net/serve
     -->
 Set the response html header variables
 
-### Comments 
-    <!--# (comment) --> 
 
-### declaration
+
+### args
+Declare variables that will act as palceholders within your html.
+
+    <!--#args
+    name;
+    -->
+    <h1>Hello <!--#xmlputs name --></h1>
+
+    * <!--#number --> 
+    * <!--#cout -->
+    * <!--#puts -->
+    * <!--#xmlputs -->
+    * <!--#print -->
+    * <!--#printfor -->
+
+helpful functions:
+* UHTTP::isGETorPOST()
+* UHTTP::processForm()
+
+[form example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/hello.usp)
+
+
+### Declare
+#includes, classes, functions etc
+
     <!--#declaration 
     #include "some_header.h"
-    -->  
-declare #includes, classes, functions etc
-Additionally allows the implementation of server side hooks for the following: 
-* "static void usp_init_"   // usp_init 
-* "static void usp_end_"    // usp_end
-* "static void usp_sighup_" // usp_sighup
-* "static void usp_fork_"   // usp_fork
+    -->
+  
+* Additionally allows the implementation of functions that will called at defined execution points (think implimenting virtual functions): 
+    + "static void usp_init_NAMEOFYOURFILE"   // usp_init 
+    + "static void usp_end_NAMEOFYOURFILE"    // usp_end
+    + "static void usp_sighup_NAMEOFYOURFILE" // usp_sighup
+    + "static void usp_fork_NAMEOFYOURFILE"   // usp_fork
 
 [Example usp](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/businesses.usp)
               
@@ -40,9 +63,9 @@ Additionally allows the implementation of server side hooks for the following:
     -->
 
 Allows the declaration of session persistent variables  
-[Strings Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/strings.usp)
-[Cookie Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/cookie.usp)
-[Session Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/session.usp)     
+* [Strings Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/strings.usp)
+* [Cookie Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/cookie.usp)
+* [Session Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/session.usp)     
     
 ### storage
     <!--#storage -->  
@@ -53,14 +76,6 @@ refer to:
 * USP_STORAGE_VAR_GET(%u,%.*s)
 * USP_STORAGE_VAR_PUT(%u,%.*s)
 
-### args
-    <!--#args -->
-declare placeholder arguments 
-   
-helpful functions:
-* UHTTP::isGETorPOST()
-* UHTTP::processForm()
-    [form example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/hello.usp)
 
 ### code 
     <!--#code --> 
@@ -77,12 +92,7 @@ accessible in a code section, as well as used by a couple macros in the /include
 The output response string is constructed in the UClientImage_Base::wbuffer
 to which a number of macros utilise.  
 
-    * <!--#number --> 
-    * <!--#cout -->
-    * <!--#puts -->
-    * <!--#xmlputs -->
-    * <!--#print -->
-    * <!--#printfor -->
+
 
 ## Compiling
 Once you have written your .usp file it needs to be compiled.
