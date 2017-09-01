@@ -4,7 +4,7 @@ A USP page is a multi-format document that permits server executable c++ code to
 The document consists of overloaded html comment tags that are compiled into a shared object library that will be called by userver when the relevant usp alias is requested. 
 
 ## Tags 
-Have a look at the examples in the ulib source directory ULib/src/ulib/net/server/plugin/usp for usage but in very simple terms.
+Have a look at the examples in the ulib source directory ULib/src/ulib/net/server/plugin/usp for usage but in very simple terms. (documentation Work In Progress)
 
 ### HTML
     Anything that is not enclosed in <!-- ... --> tags is assumed to be HTML
@@ -12,17 +12,63 @@ Have a look at the examples in the ulib source directory ULib/src/ulib/net/serve
 
     <h1>Hello <!--#xmlputs name --></h1>
 
-### List
-    * <!--# --> (comment)
-    * <!--#declaration -->
-    * <!--#session -->
-    * <!--#storage -->
-    * <!--#args -->
-    * <!--#header -->
-    * <!--#vcode -->
-    * <!--#pcode -->
-    * <!--#lcode -->
-    * <!--#number -->
+### header
+    <!--#header -->
+    Set the response html header variables
+
+### Comments 
+    <!--# --> (comment)
+
+### declaration
+    <!--#declaration -->  
+    declare #includes, classes, functions etc
+    Additionally allows the implementation of server side hooks for the following: 
+            "static void usp_init_"   // usp_init 
+            "static void usp_end_"    // usp_end
+            "static void usp_sighup_" // usp_sighup
+            "static void usp_fork_"   // usp_fork
+
+    [Example usp](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/businesses.usp)
+              
+### session 
+    <!--#session -->
+    Allows the declaration of session persistent variables  
+    [Strings Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/strings.usp)
+    [Cookie Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/cookie.usp)
+    [Session Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/session.usp)     
+    
+### storage
+    <!--#storage -->  
+    Interact with client local storage 
+    refer to:
+         UHTTP::getDataStorage()
+         UHTTP::putDataStorage()
+         USP_STORAGE_VAR_GET(%u,%.*s)
+         USP_STORAGE_VAR_PUT(%u,%.*s)
+
+### args
+    <!--#args -->
+    declare placeholder arguments 
+   
+    helpful functions:
+        UHTTP::isGETorPOST()
+        UHTTP::processForm()
+    [form example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/hello.usp)
+
+### code 
+    <!--#code" --> 
+    Generic c++ codeblock instruction flow begins once the service is booted by an incoming request    
+    * <!--#vcode --> // validation code must be unique and before all other <--#?code--> tags 
+    * <!--#pcode --> // paralleling code (background long running task)
+    * <!--#lcode --> // load balancer aware codeblock
+
+    The incoming request is available as a string in the UClientImage_Base::bodyvariable 
+    accessible in a code section, plus used by a couple macros in the /include/ulib/net/server/usp_macro.h 
+
+    The output response string is constructed in the UClientImage_Base::wbuffer
+    to which a number of macros utilise.  
+
+    * <!--#number --> 
     * <!--#cout -->
     * <!--#puts -->
     * <!--#xmlputs -->
