@@ -27,16 +27,19 @@ Declare page variables that will act as palceholders within your html.
     -->
     <h1>Hello <!--#xmlputs name --></h1>
 
-    * <!--#number --> 
-    * <!--#cout -->
-    * <!--#puts -->
-    * <!--#xmlputs -->
-    * <!--#print -->
-    * <!--#printfor -->
+A number of usp macros interact with args
 
-helpful functions:
-* UHTTP::isGETorPOST()
-* UHTTP::processForm()
+    <!--#number --> 
+    <!--#cout -->
+    <!--#puts -->
+    <!--#xmlputs -->
+    <!--#print -->
+    <!--#printfor -->
+
+other helpful functions include :
+
+    UHTTP::isGETorPOST()
+    UHTTP::processForm()
 
 [form example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/hello.usp)
 
@@ -47,14 +50,16 @@ helpful functions:
     <!--#declaration 
     #include "some_header.h"
     -->
+
+[calculator usp](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/calcmvc.usp)
   
-* Additionally allows the implementation of functions that will called at defined execution points (think implimenting virtual functions): 
+* Additionally userver will called certain functions at defined execution points if they are declared (think implimenting virtual functions): 
     + "static void usp_init_NAMEOFYOURFILE"   // usp_init 
     + "static void usp_end_NAMEOFYOURFILE"    // usp_end
     + "static void usp_sighup_NAMEOFYOURFILE" // usp_sighup
     + "static void usp_fork_NAMEOFYOURFILE"   // usp_fork
 
-[Example usp](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/businesses.usp)
+[Example usp](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/db.usp)
               
 ### Session Tag
     <!--#session
@@ -75,6 +80,7 @@ refer to:
 * USP_STORAGE_VAR_GET(%u,%.*s)
 * USP_STORAGE_VAR_PUT(%u,%.*s)
 
+[chat usp example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/cchat.usp)
 
 ### Code Tags
     <!--#code --> 
@@ -84,14 +90,10 @@ refer to:
 
 Generic c++ codeblock instruction flow begins once the service is booted by an incoming request    
 
-
 The incoming request is available as a string in the UClientImage_Base::bodyvariable 
 accessible in a code section, as well as used by a couple macros in the /include/ulib/net/server/usp_macro.h 
 
-The output response string is constructed in the UClientImage_Base::wbuffer
-to which a number of macros utilise.  
-
-
+The output response string is constructed in the UClientImage_Base::wbuffer which can be manipulated manually or through a number of macros [/include/ulib/net/server/usp_macro.h](https://github.com/stefanocasazza/ULib/blob/master/include/ulib/net/server/usp_macro.h).  
 
 ## Compiling
 Once you have written your .usp file it needs to be compiled.
