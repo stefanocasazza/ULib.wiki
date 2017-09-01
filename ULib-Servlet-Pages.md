@@ -1,7 +1,6 @@
 ## ULib Servlet Page (dynamic pages)
-A USP page is a multi-format document that permits server executable c++ code to be embedded into html files.   
-
-The document consists of overloaded html comment tags that are compiled into a shared object library that will be called by userver when the relevant usp alias is requested. 
+A USP page is basicly a request handler that will be called by userver when the relevant usp alias is requested. 
+The document consists of overloaded html comment tags that contain usp macros or c++ codeblocks which after being compiled into a shared object library can generate a dynamic html response.
 
 ## Tags 
 Have a look at the examples in the ulib source directory ULib/src/ulib/net/server/plugin/usp for usage but in very simple terms. (documentation Work In Progress)
@@ -20,8 +19,8 @@ Set the response html header variables
 
 
 
-### args
-Declare variables that will act as palceholders within your html.
+### args tag
+Declare page variables that will act as palceholders within your html.
 
     <!--#args
     name;
@@ -42,7 +41,7 @@ helpful functions:
 [form example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/hello.usp)
 
 
-### Declare
+### Declaration tag
 #includes, classes, functions etc
 
     <!--#declaration 
@@ -57,7 +56,7 @@ helpful functions:
 
 [Example usp](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/businesses.usp)
               
-### session 
+### Session Tag
     <!--#session
     UVector<UString> strings;
     -->
@@ -67,7 +66,7 @@ Allows the declaration of session persistent variables
 * [Cookie Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/cookie.usp)
 * [Session Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/session.usp)     
     
-### storage
+### Storage Tag
     <!--#storage -->  
 Interact with client local storage 
 refer to:
@@ -77,7 +76,7 @@ refer to:
 * USP_STORAGE_VAR_PUT(%u,%.*s)
 
 
-### code 
+### Code Tags
     <!--#code --> 
     <!--#vcode --> // validation code must be unique and before all other <--#?code--> tags 
     <!--#pcode --> // paralleling code (background long running task)
