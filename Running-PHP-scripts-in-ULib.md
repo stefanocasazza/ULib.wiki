@@ -11,11 +11,11 @@ The first time we run **./php.sh** inside */var/www/example* we must have as res
 
 ./userver.cfg 
 
-./err: *php?.err* 
+./err: *php[1-3].err* 
 
-./log: *php?.log* 
+./log: *php[1-3].log* 
 
-./out: *php?.out*  
+./out: *php[1-3].out*  
 
 ./www: **index.php** 
 ./www/cgi-bin: **index.php** 
