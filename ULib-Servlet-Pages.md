@@ -20,7 +20,7 @@ Set the response html header variables
 
 
 ### args tag
-Declare page variables that will act as palceholders within your html.
+Declare page variables for interacting with the html document.
 
     <!--#args
     name;
