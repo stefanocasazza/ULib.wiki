@@ -90,8 +90,7 @@ refer to:
 
 Generic c++ codeblock instruction flow begins once the service is booted by an incoming request    
 
-The incoming request is available as a string in the UClientImage_Base::bodyvariable 
-accessible in a code section, as well as used by a couple macros in the /include/ulib/net/server/usp_macro.h 
+The incoming request is available as a string in the UClientImage_Base::body variable.
 
 The output response string is constructed in the UClientImage_Base::wbuffer which can be manipulated manually or through a number of macros [/include/ulib/net/server/usp_macro.h](https://github.com/stefanocasazza/ULib/blob/master/include/ulib/net/server/usp_macro.h).  
 
