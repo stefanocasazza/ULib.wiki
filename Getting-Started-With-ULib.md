@@ -1,4 +1,3 @@
-# Getting Started With UServer/ULib
 To help others curious to see if UServer/ULib is a good fit for their needs I have recorded my own experiences. 
 Firstly a huge thankyou to Stefano Casazza not only for making ULib but for his patience in answering all my questions. 
 
