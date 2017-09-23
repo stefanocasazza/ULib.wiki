@@ -16,4 +16,7 @@ In order for a user to be authenticated they must respond with a username and pa
     $DOCUMENT_ROOT/../staff.htdigest
     $DOCUMENT_ROOT/../students.htdigest
 
-The files can be generated with [htpasswd](https://httpd.apache.org/docs/current/programs/htpasswd.html) and [htdigest](https://httpd.apache.org/docs/2.4/programs/htdigest.html) respectively.  
+The files can be generated with [htpasswd](https://httpd.apache.org/docs/current/programs/htpasswd.html) and [htdigest](https://httpd.apache.org/docs/2.4/programs/htdigest.html) respectively.
+Note that the realm is Hard Coded to 'Protected Area' therefore the htdigest command will be :
+
+    htdigest -c staff.htdigest 'Protected Area' admin  
