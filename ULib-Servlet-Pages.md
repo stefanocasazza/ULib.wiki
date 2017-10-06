@@ -40,9 +40,11 @@ other helpful functions include :
 
     UHTTP::isGETorPOST()
     UHTTP::processForm()
+    UHTTP::getUserAuthentication()
 
 [form example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/hello.usp)
 
+If you are using [basic or digest authentication](https://github.com/stefanocasazza/ULib/wiki/Authentication) one can retrieve the logged in user using UHTTP::getUserAuthentication().
 
 ### Declaration tag
 #includes, classes, functions etc
@@ -93,9 +95,6 @@ Generic c++ codeblock instruction flow begins once the service is booted by an i
 The incoming request is available as a string in the UClientImage_Base::body variable.
 
 The output response string is constructed in the UClientImage_Base::wbuffer which can be manipulated manually or through a number of macros [/include/ulib/net/server/usp_macro.h](https://github.com/stefanocasazza/ULib/blob/master/include/ulib/net/server/usp_macro.h).  
-
-## Authentication 
-If you are using [basic or digest authentication](https://github.com/stefanocasazza/ULib/wiki/Authentication) one can retrieve the logged in user using UHTTP::getUserAuthentication().
 
 ## Compiling
 Once you have written your .usp file it needs to be compiled.
