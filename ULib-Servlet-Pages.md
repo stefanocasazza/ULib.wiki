@@ -104,7 +104,7 @@ USP pages support c/c++ like preprocessor directives:
 
 The preprocessor is executed in two steps. 
 - Firstly the contents of any include file is substituted (recursively if the included file itself had includes)
-- Secondly the translator subtitles and defines with their definitions. 
+- Secondly the translator substitutes the defined terms with their definitions. 
 The whole result is then translated into a cpp file ready to be compiled.
 
 These are very useful for reusing usp code as templates/macro.
