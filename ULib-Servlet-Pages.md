@@ -97,7 +97,7 @@ The incoming request is available as a string in the UClientImage_Base::body var
 The output response string is constructed in the UClientImage_Base::wbuffer which can be manipulated manually or through a number of macros [/include/ulib/net/server/usp_macro.h](https://github.com/stefanocasazza/ULib/blob/master/include/ulib/net/server/usp_macro.h).  
 
 ## Preprocessor 
-USP pages support c like preprocessor directives:
+USP pages support c/c++ like preprocessor directives:
 
     <!--#define $GREETING <h1>Hello World</h1>-->
     <!--#include MainWindow.usph -->
@@ -106,6 +106,12 @@ The preprocessor is executed in two steps.
 - Firstly the contents of any include file is substituted (recursively if the included file itself had includes)
 - Secondly the translator subtitles and defines with their definitions. 
 The whole result is then translated into a cpp file ready to be compiled.
+
+These are very useful for reusing usp code as templates/macro.
+common examples may include:
+* Page headers/footers
+* Copyright notices 
+Ensure your build system is configured to react to changes to your template files. 
 
 ## Compiling
 Once you have written your .usp file it needs to be compiled.
