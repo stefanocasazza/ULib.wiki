@@ -3,7 +3,7 @@ A USP page is basicly a request handler that will be called by userver when the 
 The document consists of overloaded html comment tags that contain usp macros or c++ codeblocks which after being compiled into a shared object library can generate a dynamic html response.
 
 ## Tags 
-Have a look at the examples in the ulib source directory ULib/src/ulib/net/server/plugin/usp for usage but in very simple terms. (documentation Work In Progress)
+Have a look at the examples in the ulib source directory ULib/src/ulib/net/server/plugin/usp for usage but in very simple terms. 
 
 ### HTML
     Anything that is not enclosed in <!-- ... --> tags is understood to be HTML
@@ -95,6 +95,17 @@ Generic c++ codeblock instruction flow begins once the service is booted by an i
 The incoming request is available as a string in the UClientImage_Base::body variable.
 
 The output response string is constructed in the UClientImage_Base::wbuffer which can be manipulated manually or through a number of macros [/include/ulib/net/server/usp_macro.h](https://github.com/stefanocasazza/ULib/blob/master/include/ulib/net/server/usp_macro.h).  
+
+## Preprocessor 
+USP pages support c like preprocessor directives:
+
+    <!--#define $GREETING <h1>Hello World</h1>-->
+    <!--#include MainWindow.usph -->
+
+The preprocessor is executed in two steps. 
+- Firstly the contents of any include file is substituted (recursively if the included file itself had includes)
+- Secondly the translator subtitles and defines with their definitions. 
+The whole result is then translated into a cpp file ready to be compiled.
 
 ## Compiling
 Once you have written your .usp file it needs to be compiled.
