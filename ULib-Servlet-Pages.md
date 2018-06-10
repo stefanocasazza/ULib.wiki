@@ -111,7 +111,8 @@ These are very useful for reusing usp code as templates/macro.
 common examples may include:
 * Page headers/footers
 * Copyright notices 
-Ensure your build system is configured to react to changes to your template files. 
+
+Ensure your build system is configured to react to changes to your template/header files. 
 
 ## Compiling
 Once you have written your .usp file it needs to be compiled.
