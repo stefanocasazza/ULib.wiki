@@ -72,6 +72,8 @@ Allows the declaration of session persistent variables
 * [Strings Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/strings.usp)
 * [Cookie Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/cookie.usp)
 * [Session Example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/session.usp)     
+
+Note re-declaring an existing session variable (without initialization) on additional usp pages references the same data value.
     
 ### Storage Tag
     <!--#storage -->  
