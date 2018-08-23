@@ -44,8 +44,6 @@ other helpful functions include :
 
 [form example](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/hello.usp)
 
-If you are using [basic or digest authentication](https://github.com/stefanocasazza/ULib/wiki/Authentication) one can retrieve the logged in user using UHTTP::getUserAuthentication().
-
 ### Declaration tag
 #includes, classes, functions etc
 
@@ -55,7 +53,7 @@ If you are using [basic or digest authentication](https://github.com/stefanocasa
 
 [calculator usp](https://github.com/stefanocasazza/ULib/blob/master/src/ulib/net/server/plugin/usp/calcmvc.usp)
   
-* Additionally userver will called certain functions at defined execution points if they are declared (think implimenting virtual functions): 
+* Additionally userver will call certain functions at defined execution points if they are declared (think implimenting virtual functions): 
     + "static void usp_init_NAMEOFYOURFILE"   // usp_init 
     + "static void usp_end_NAMEOFYOURFILE"    // usp_end
     + "static void usp_sighup_NAMEOFYOURFILE" // usp_sighup
