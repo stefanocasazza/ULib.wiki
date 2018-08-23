@@ -20,3 +20,11 @@ The files can be generated with [htpasswd](https://httpd.apache.org/docs/current
 Note that the realm is Hard Coded to 'Protected Area' therefore the htdigest command will be :
 
     htdigest -c staff.htdigest 'Protected Area' admin  
+
+If you are using [basic or digest authentication](https://github.com/stefanocasazza/ULib/wiki/Authentication) one can retrieve the logged in user using UHTTP::getUserAuthentication() and augment a users credentials using the functions below:
+
+    UHTTP::getPasswdDB
+    UHTTP::setPasswdUser
+    UHTTP::revokePasswdUser
+    UHTTP::savePasswdDB
+
