@@ -27,7 +27,8 @@ Assuming you haven't changed the PREFIX make will install userver to /usr/local
 At this point we need to configure /usr/local/etc/userver.cfg
 The file is well annotated at a bare minimum setup the following values:
 
-userver \{
+userver 
+\{
     DOCUMENT_ROOT /srv/http
     LOG_FILE userver.log
     PLUGIN "http" 
