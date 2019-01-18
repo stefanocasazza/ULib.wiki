@@ -2,7 +2,7 @@
 ***
 Download and install the last release of ULib.
 I suggest for to have many info to configure ULib with debug (*./configure --enable-debug ...*).
-From the downloaded source copy the shell script **php.sh**, that you can found in *ULib-1.4.2/tests/examples*, to some working directory, say */var/www/example*.
+From the downloaded source copy the shell script **php.sh**, that you can found in *ULib-2.4.2/tests/examples*, to some working directory, say */var/www/example*.
 
 ***
 The first time we run **./php.sh** inside */var/www/example* we must have as result the following directory structure:
