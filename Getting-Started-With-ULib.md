@@ -30,8 +30,8 @@ The file is well annotated at a bare minimum setup the following values:
     userver {
     DOCUMENT_ROOT /srv/http
     LOG_FILE userver.log
-#   PLUGIN "http"
-#   PLUGIN_DIR /usr/local/libexec
+    #PLUGIN "http"
+    #PLUGIN_DIR /usr/local/libexec
 
     # Database (ORM) settings
     ORM_DRIVER "sqlite"
@@ -53,7 +53,7 @@ userver_tcp expects some environment variables for debugging and database (ORM) 
     export UOBJDUMP="0 10M 100"
     export USIMERR="error.sim"
 
-    userver_tcp # -c /usr/local/etc/userver.cfg
+    userver_tcp #-c /usr/local/etc/userver.cfg
 
 ## Running your server (static pages)
 Once you have configured your userver.cfg and placed the relevant html documents in your docroot just execute the bash script above.
