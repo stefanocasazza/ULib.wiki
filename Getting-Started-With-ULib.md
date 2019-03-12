@@ -35,7 +35,7 @@ The file is well annotated at a bare minimum setup the following values:
 
     # Database (ORM) settings
     ORM_DRIVER "sqlite"
-    ORM_DRIVER_DIR /usr/local/libexec
+    #ORM_DRIVER_DIR /usr/local/libexec
     }
   
 ## Environment Variables
